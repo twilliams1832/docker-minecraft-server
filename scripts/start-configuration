@@ -34,6 +34,23 @@ export HOME=/data
 log "Running as uid=$(id -u) gid=$(id -g) with /data as '$(ls -lnd /data)'"
 log "Image info: $(paste -d, -s /etc/image.properties)"
 
+: "${PLUGIN_SHARE_PATH:=}"
+
+if [[ -n "$PLUGIN_SHARE_PATH" ]] && [[ -d "$PLUGIN_SHARE_PATH" ]]; then
+  log "Syncing plugins from mounted share '$PLUGIN_SHARE_PATH' to '/data/plugins'"
+  mkdir -p /data/plugins
+
+  shopt -s nullglob
+  for src in "$PLUGIN_SHARE_PATH"/*.jar; do
+    dst="/data/plugins/$(basename "$src")"
+    if [[ ! -e "$dst" ]] || [[ "$src" -nt "$dst" ]]; then
+      log "Copying plugin $(basename "$src")"
+      cp -p "$src" "$dst"
+    fi
+  done
+  shopt -u nullglob
+fi
+
 if [ ! -e /data/eula.txt ]; then
   if ! isTrue "$EULA"; then
     log ""
