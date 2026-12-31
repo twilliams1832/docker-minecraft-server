@@ -35,6 +35,9 @@ services:
         https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest/downloads/spigot
         https://download.geysermc.org/v2/projects/floodgate/versions/latest/builds/latest/downloads/spigot
 
+      MODRINTH_PROJECTS: |
+        viaversion
+        
       COPY_PLUGINS_SRC: "/artifacts/plugins"
 
     ports:
