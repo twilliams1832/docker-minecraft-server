@@ -47,4 +47,4 @@ services:
 
     volumes:
       - ./data-dev:/data
-      - /mnt/shares/artifacts/plugins/dev:/artifacts/plugins:ro
+      - /Users/tim/mnt/shares/artifacts/plugins/dev:/artifacts/plugins:ro
