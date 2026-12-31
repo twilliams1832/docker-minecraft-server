@@ -1,0 +1,47 @@
+services:
+  mc-dev:
+    image: itzg/minecraft-server:java21
+    container_name: minecraft-dev
+    restart: unless-stopped
+
+    environment:
+      EULA: "true"
+      TYPE: "PAPER"
+      VERSION: "1.21.8"
+      MEMORY: "2G"
+
+      # Server configuration
+      MOTD: "SkyCraft Development Server"
+      MODE: "creative"
+      DIFFICULTY: "peaceful"
+      MAX_PLAYERS: "5"
+      VIEW_DISTANCE: "8"
+      SIMULATION_DISTANCE: "6"
+
+      # World generation
+      LEVEL: "skycraft-dev"
+      LEVEL_TYPE: "FLAT"
+      GENERATE_STRUCTURES: "false"
+
+      # Development options
+      ENABLE_COMMAND_BLOCK: "true"
+      ALLOW_FLIGHT: "true"
+      SPAWN_PROTECTION: "0"
+      ENFORCE_SECURE_PROFILE: "false"
+      ENABLE_RCON: "true"
+
+      # Cross-platform plugins
+      PLUGINS: |
+        https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest/downloads/spigot
+        https://download.geysermc.org/v2/projects/floodgate/versions/latest/builds/latest/downloads/spigot
+
+      COPY_PLUGINS_SRC: "/artifacts/plugins"
+
+    ports:
+      - "25566:25565/tcp"
+      - "19133:19132/udp"
+      - "19133:19132/tcp"
+
+    volumes:
+      - ./data-dev:/data
+      - /mnt/shares/artifacts/plugins/dev:/artifacts/plugins:ro
